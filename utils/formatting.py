@@ -12,3 +12,9 @@ def title_from_chapter_url(url: str) -> str:
     slug = url.rstrip("/").split("/")[-1]
     words = slug.replace("-", " ").split()
     return " ".join(w.capitalize() for w in words)
+
+
+def strip_html_tags(text: str) -> str:
+    """Remove all HTML tags from *text*, returning plain text."""
+    import re
+    return re.sub(r"<[^>]+>", "", text)

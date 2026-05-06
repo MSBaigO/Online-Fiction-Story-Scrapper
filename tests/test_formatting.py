@@ -47,3 +47,22 @@ def test_chapter_title_single_segment():
 def test_chapter_title_capitalizes_all_words():
     url = "https://example.com/chapter/99/the-end-of-all-things"
     assert title_from_chapter_url(url) == "The End Of All Things"
+
+
+# ---------------------------------------------------------------------------
+# strip_html_tags
+# ---------------------------------------------------------------------------
+
+from utils.formatting import strip_html_tags
+
+
+def test_strip_html_tags_removes_simple_tag():
+    assert strip_html_tags("<p>Hello</p>") == "Hello"
+
+
+def test_strip_html_tags_leaves_plain_text_unchanged():
+    assert strip_html_tags("plain text") == "plain text"
+
+
+def test_strip_html_tags_removes_nested_tags():
+    assert strip_html_tags("<div><b>bold</b></div>") == "bold"
