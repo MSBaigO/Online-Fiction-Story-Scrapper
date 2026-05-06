@@ -1,0 +1,41 @@
+name: Unit Tests
+
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    name: Run unit tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -e ".[dev]" pytest pytest-asyncio
+
+      - name: Set required environment variables
+        run: |
+          echo "OUTPUT_ROOT=/tmp/fiction_test" >> $GITHUB_ENV
+          echo "TEXT_SUBFOLDER=text" >> $GITHUB_ENV
+          echo "AUDIO_SUBFOLDER=audio" >> $GITHUB_ENV
+          echo "MAX_CONCURRENT_DOWNLOADS=3" >> $GITHUB_ENV
+          echo "MIN_CHAPTER_DELAY=0.0" >> $GITHUB_ENV
+          echo "MAX_CHAPTER_DELAY=0.0" >> $GITHUB_ENV
+          echo "HTTP_RETRY_DELAY=0.0" >> $GITHUB_ENV
+          echo "TTS_BASE_URL=http://localhost:8880" >> $GITHUB_ENV
+          echo "TTS_VOICE=af_sky" >> $GITHUB_ENV
+          echo "TTS_FORMAT=mp3" >> $GITHUB_ENV
+          echo "TTS_CHUNK_CHAR_LIMIT=3000" >> $GITHUB_ENV
+
+      - name: Run tests
+        run: pytest tests/ -v --tb=short
